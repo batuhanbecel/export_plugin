@@ -10,6 +10,10 @@
       "minVersion": "24.0.0"
     }
   ],
+  "icons": [
+    { "width": 23, "height": 23, "path": "icons/dark.png", "scale": [1, 2], "theme": ["dark", "darkest"], "species": ["pluginList"] },
+    { "width": 23, "height": 23, "path": "icons/light.png", "scale": [1, 2], "theme": ["lightest", "light"], "species": ["pluginList"] }
+  ],
   "entrypoints": [
     {
       "type": "panel",
@@ -17,6 +21,10 @@
       "label": {
         "default": "Batch Export"
       },
+      "icons": [
+        { "width": 23, "height": 23, "path": "icons/dark.png", "scale": [1, 2], "theme": ["dark", "darkest"], "species": ["chrome"] },
+        { "width": 23, "height": 23, "path": "icons/light.png", "scale": [1, 2], "theme": ["lightest", "light"], "species": ["chrome"] }
+      ],
       "minimumSize": {
         "width": 200,
         "height": 300
