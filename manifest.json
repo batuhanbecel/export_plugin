@@ -1,8 +1,8 @@
 {
-  "manifestVersion": 6,
+  "manifestVersion": 5,
   "id": "com.batchexport.plugin",
-  "name": "Batch Export Pro",
-  "version": "1.0.0",
+  "name": "Batch Export",
+  "version": "1.0.1",
   "main": "index.html",
   "host": [
     {
