@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="scroll-container">
+        
+        <!-- Folder Selection -->
+        <div class="panel-section">
+            <sp-action-button id="selectFolderBtn">Select Folder</sp-action-button>
+            <sp-checkbox id="recursiveSearch">Include subfolders</sp-checkbox>
+            <sp-detail id="folderPath">No folder selected</sp-detail>
+            <sp-detail id="fileCount" class="file-count"></sp-detail>
+        </div>
+
+        <sp-divider size="S"></sp-divider>
+
+        <!-- File Filter -->
+        <div class="panel-section collapsible">
+            <sp-label class="section-header" id="filterToggle">File Filter ▼</sp-label>
+            <div id="filterSection" class="collapsible-content">
+                <sp-textfield id="filePattern" placeholder="e.g. hero_*, *_final"></sp-textfield>
+                <sp-detail>Use * as wildcard. Leave empty for all files.</sp-detail>
+            </div>
+        </div>
+
+        <sp-divider size="S"></sp-divider>
+
+        <!-- Export Formats -->
+        <div class="panel-section collapsible">
+            <sp-label class="section-header" id="formatsToggle">Export Formats ▼</sp-label>
+            <div id="formatsSection" class="collapsible-content">
+                <!-- JPEG -->
+                <div class="format-row">
+                    <sp-checkbox id="jpegEnabled">JPEG</sp-checkbox>
+                </div>
+                <div id="jpegOptions" class="format-options disabled">
+                    <sp-label size="S">Quality: <span id="jpegQualityValue">10</span></sp-label>
+                    <sp-slider id="jpegQuality" min="1" max="12" value="10"></sp-slider>
+                </div>
+
+                <!-- PNG -->
+                <div class="format-row">
+                    <sp-checkbox id="pngEnabled">PNG</sp-checkbox>
+                </div>
+                <div id="pngOptions" class="format-options disabled">
+                    <sp-checkbox id="pngAutoDetect" checked>Auto-detect transparency</sp-checkbox>
+                </div>
+
+                <!-- WebP -->
+                <div class="format-row">
+                    <sp-checkbox id="webpEnabled">WebP</sp-checkbox>
+                </div>
+                <div id="webpOptions" class="format-options disabled">
+                    <sp-label size="S">Quality: <span id="webpQualityValue">80</span></sp-label>
+                    <sp-slider id="webpQuality" min="1" max="100" value="80"></sp-slider>
+                </div>
+
+                <!-- TIFF -->
+                <div class="format-row">
+                    <sp-checkbox id="tiffEnabled">TIFF</sp-checkbox>
+                </div>
+                <div id="tiffOptions" class="format-options disabled">
+                    <sp-label size="S">Compression:</sp-label>
+                    <sp-picker id="tiffCompression" size="S">
+                        <sp-menu slot="options">
+                            <sp-menu-item value="none" selected>None</sp-menu-item>
+                            <sp-menu-item value="lzw">LZW</sp-menu-item>
+                            <sp-menu-item value="zip">ZIP</sp-menu-item>
+                        </sp-menu>
+                    </sp-picker>
+                    <sp-checkbox id="tiffFlatten">Flatten layers</sp-checkbox>
+                </div>
+            </div>
+        </div>
+
+        <sp-divider size="S"></sp-divider>
+
+        <!-- Resize Options -->
+        <div class="panel-section collapsible">
+            <sp-label class="section-header" id="resizeToggle">Resize Options ▼</sp-label>
+            <div id="resizeSection" class="collapsible-content">
+                <sp-checkbox id="resizeEnabled">Enable resize</sp-checkbox>
+                <div id="resizeOptions" class="format-options disabled">
+                    <sp-picker id="resizeMode" size="S">
+                        <sp-menu slot="options">
+                            <sp-menu-item value="percent" selected>Percentage</sp-menu-item>
+                            <sp-menu-item value="longEdge">Long Edge (px)</sp-menu-item>
+                            <sp-menu-item value="shortEdge">Short Edge (px)</sp-menu-item>
+                            <sp-menu-item value="width">Width (px)</sp-menu-item>
+                            <sp-menu-item value="height">Height (px)</sp-menu-item>
+                        </sp-menu>
+                    </sp-picker>
+                    <sp-textfield id="resizeValue" type="number" value="50" placeholder="Value"></sp-textfield>
+                </div>
+            </div>
+        </div>
+
+        <sp-divider size="S"></sp-divider>
+
+        <!-- Naming Options -->
+        <div class="panel-section collapsible">
+            <sp-label class="section-header" id="namingToggle">Naming Options ▼</sp-label>
+            <div id="namingSection" class="collapsible-content">
+                <sp-textfield id="namePrefix" placeholder="Prefix (e.g. web_)"></sp-textfield>
+                <sp-textfield id="nameSuffix" placeholder="Suffix (e.g. _final)"></sp-textfield>
+                <sp-checkbox id="addDate">Add date (YYYY-MM-DD)</sp-checkbox>
+                <sp-checkbox id="addSequence">Add sequence number</sp-checkbox>
+            </div>
+        </div>
+
+        <sp-divider size="S"></sp-divider>
+
+        <!-- Color Profile -->
+        <div class="panel-section collapsible">
+            <sp-label class="section-header" id="colorToggle">Color Profile ▼</sp-label>
+            <div id="colorSection" class="collapsible-content">
+                <sp-checkbox id="convertSrgb">Convert to sRGB</sp-checkbox>
+                <sp-checkbox id="embedProfile" checked>Embed color profile</sp-checkbox>
+            </div>
+        </div>
+
+        <sp-divider size="S"></sp-divider>
+
+        <!-- Watermark -->
+        <div class="panel-section collapsible">
+            <sp-label class="section-header" id="watermarkToggle">Watermark ▼</sp-label>
+            <div id="watermarkSection" class="collapsible-content">
+                <sp-checkbox id="watermarkEnabled">Enable watermark</sp-checkbox>
+                <div id="watermarkOptions" class="format-options disabled">
+                    <sp-action-button id="selectWatermarkBtn" size="S">Select Image</sp-action-button>
+                    <sp-detail id="watermarkPath">No watermark selected</sp-detail>
+                    <sp-label size="S">Position:</sp-label>
+                    <sp-picker id="watermarkPosition" size="S">
+                        <sp-menu slot="options">
+                            <sp-menu-item value="bottomRight" selected>Bottom Right</sp-menu-item>
+                            <sp-menu-item value="bottomLeft">Bottom Left</sp-menu-item>
+                            <sp-menu-item value="topRight">Top Right</sp-menu-item>
+                            <sp-menu-item value="topLeft">Top Left</sp-menu-item>
+                            <sp-menu-item value="center">Center</sp-menu-item>
+                        </sp-menu>
+                    </sp-picker>
+                    <sp-label size="S">Opacity: <span id="watermarkOpacityValue">50</span>%</sp-label>
+                    <sp-slider id="watermarkOpacity" min="10" max="100" value="50"></sp-slider>
+                    <sp-label size="S">Scale: <span id="watermarkScaleValue">20</span>%</sp-label>
+                    <sp-slider id="watermarkScale" min="5" max="50" value="20"></sp-slider>
+                </div>
+            </div>
+        </div>
+
+        <sp-divider size="S"></sp-divider>
+
+        <!-- Layer Options -->
+        <div class="panel-section collapsible">
+            <sp-label class="section-header" id="layerToggle">Layer Options ▼</sp-label>
+            <div id="layerSection" class="collapsible-content">
+                <sp-checkbox id="visibleOnly">Export visible layers only</sp-checkbox>
+                <sp-checkbox id="exportArtboards">Export artboards separately</sp-checkbox>
+            </div>
+        </div>
+
+        <sp-divider size="S"></sp-divider>
+
+        <!-- Conflict Resolution -->
+        <div class="panel-section">
+            <sp-label>If file exists:</sp-label>
+            <sp-radio-group id="conflictGroup" selected="overwrite">
+                <sp-radio value="overwrite">Overwrite</sp-radio>
+                <sp-radio value="skip">Skip</sp-radio>
+            </sp-radio-group>
+        </div>
+
+        <sp-divider size="S"></sp-divider>
+
+        <!-- Post-Export Actions -->
+        <div class="panel-section">
+            <sp-label>After export:</sp-label>
+            <sp-checkbox id="openFolder">Open output folder</sp-checkbox>
+            <sp-checkbox id="showNotification" checked>Show notification</sp-checkbox>
+        </div>
+
+        <sp-divider size="S"></sp-divider>
+
+        <!-- Presets -->
+        <div class="panel-section">
+            <sp-label>Presets</sp-label>
+            <div class="preset-row">
+                <sp-picker id="presetSelect" size="S">
+                    <sp-menu slot="options">
+                        <sp-menu-item value="" selected>-- Select Preset --</sp-menu-item>
+                    </sp-menu>
+                </sp-picker>
+            </div>
+            <div class="preset-buttons">
+                <sp-action-button id="loadPresetBtn" size="S">Load</sp-action-button>
+                <sp-action-button id="savePresetBtn" size="S">Save</sp-action-button>
+                <sp-action-button id="deletePresetBtn" size="S">Delete</sp-action-button>
+            </div>
+        </div>
+
+        <sp-divider size="S"></sp-divider>
+
+        <!-- Action Buttons -->
+        <div class="panel-section">
+            <sp-action-button id="startBtn" disabled>Start Export</sp-action-button>
+            <sp-action-button id="cancelBtn" style="display: none;">Cancel</sp-action-button>
+        </div>
+
+        <!-- Progress -->
+        <div id="progressSection" class="panel-section" style="display: none;">
+            <sp-label id="progressText">Processing...</sp-label>
+            <sp-progressbar id="progressBar" max="100" value="0"></sp-progressbar>
+            <sp-detail id="currentFile"></sp-detail>
+            <sp-detail id="remainingCount"></sp-detail>
+        </div>
+
+        <!-- Results -->
+        <div id="errorSection" class="panel-section" style="display: none;">
+            <sp-label>Export Summary</sp-label>
+            <sp-detail id="successCount"></sp-detail>
+            <div id="errorList"></div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
